@@ -7,10 +7,7 @@
 
 | Skill | 来源 | 说明 |
 |-------|------|------|
-| `godot` | gamedev-skills/awesome-gamedev-agent-skills（14 个 godot-*） | 融合为 1 个路由 skill + 14 篇 topic reference + 14 篇深层 recipe |
-| `phaser` | 同上（phaser-core + phaser-arcade-physics） | 融合为 1 个路由 skill + 4 篇 reference |
-| `gamedev-router` | 同上（router，重写） | 引擎探测 + 任务分派，只路由到本 repo 内实际存在的 skill |
-| `game-feel` / `level-design` | 同上 | 引擎中立，原样 vendor |
+| `gamedev` | gamedev-skills/awesome-gamedev-agent-skills（全部 16 个） | 熔成 1 个总路由：引擎探测 + godot/ 28 篇 + phaser/ 4 篇 + game-feel + level-design，全部按需加载 |
 | `agent-browser` | vercel-labs/agent-browser | 原样 vendor |
 | `find-skills` | vercel-labs/skills | 原样 vendor |
 | `tauri-pilot` | mpiton/tauri-pilot | 只取 SKILL.md（原 skill 自包含，不依赖其 repo 文件） |
