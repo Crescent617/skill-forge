@@ -1,7 +1,18 @@
 # skill-forge 🔥
 
-第三方 agent skill 熔炉：把散落各处的上游 skill 融合成少数几个带路由层的自有 skill，
-统一维护、统一更新，索引更干净。
+第三方 agent skill 熔炉，也是**我自己迭代 skill 的主场**。规则（用户拍板 2026-08-30）：
+
+> 以后要装第三方 skill，一律不直接 `skills add` 上游——先吸收进本 repo
+> （独立成条，或并入现有路由 skill 的 references），push 后从 forge 安装/更新。
+
+## 吸收新 skill 的流程
+
+1. 读一遍上游内容，判断归置：触发面独立 → 新顶层 skill；属于已有主题 → 并进对应
+   路由 skill 的 `references/` 并在其路由表加一行（含 deep 指针，引用链只一层）
+2. 遵循 `writing-great-skills` 规范改写（description = 干什么 + 触发词，不概括流程）
+3. push，然后 `npx skills update -g -y`（已有条目）或
+   `npx skills add Crescent617/skill-forge -g -y -s <name>`（新条目）
+4. 若曾直接装过上游版本，先 `npx skills remove -g -y <name> </dev/null` 清台账
 
 ## 结构
 
