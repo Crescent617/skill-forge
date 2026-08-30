@@ -1,15 +1,14 @@
 ---
 name: gamedev
 description: >
-  All-in-one game development: detects the engine (project.godot → Godot 4.7,
-  package.json dep phaser → Phaser 4) and routes to the right topic — GDScript,
-  scenes/nodes, signals, 2D/3D movement, physics and collisions, tilemaps, UI,
-  animation, shaders, resources/save data, audio, multiplayer, export; plus
-  engine-neutral game feel (screen shake, hit-stop, squash & stretch, juice) and
-  level design (blockout, layout, pacing, critical path, encounters). Use for any
-  game-building or game-debugging request: players, enemies, cameras, HUD/menus,
-  platformer/roguelike/RPG/tower-defense/puzzle genres, "make a game", "make it
-  punchy", or when unsure which gamedev topic applies.
+  All-in-one game development for Godot 4.7 and Phaser 4, plus engine-neutral game
+  feel and level design. Use for any game-building or game-debugging request:
+  players, enemies, movement, physics and collisions, tilemaps, HUD/menus,
+  animation, shaders, save data, audio, multiplayer, export, GDScript, .tscn,
+  project.godot, Phaser.Scene; screen shake, hit-stop, squash & stretch, juice,
+  "make it punchy"; blockout, level layout, pacing, encounters; platformer,
+  roguelike, RPG, tower-defense, puzzle genres; "make a game"; or when unsure
+  which gamedev topic applies.
 ---
 
 # Gamedev — Master Router
@@ -32,25 +31,24 @@ a reference name.
 
 ## 2. Godot topics → `references/godot/`
 
-| Task / trigger | Read |
-|----------------|------|
-| GDScript, static typing, lifecycle, `@export`/`@onready`/`@tool`, signals, `await`, 3.x→4.x port | `gdscript.md` |
-| Scene/tree structure, reusable scenes, `instantiate()`, "node not found", autoloads | `nodes-scenes.md` |
-| Custom signals, `Callable`/`bind`/one-shot connect, node groups, decoupling | `signals-groups.md` |
-| 2D player/enemy controller, platformer run/jump, top-down 8-dir, `move_and_slide()` bugs | `2d-movement.md` |
-| 3D scene, Camera3D, lights, WorldEnvironment, materials, GridMap | `3d-essentials.md` |
-| RigidBody/Area/CharacterBody, collision layers vs masks, overlaps, raycasts | `physics.md` |
-| TileMapLayer, TileSet, autotile/terrains, `set_cell` | `tilemap.md` |
-| HUD/menus, Control anchors, Containers, Theme, focus nav | `ui-control.md` |
-| AnimationPlayer, AnimationTree state machines, `create_tween()` | `animation.md` |
-| `.gdshader`, canvas_item/spatial shaders, uniforms, screen texture | `shaders.md` |
-| Custom Resources, `.tres` save/load, ResourceLoader | `resources.md` |
-| Music/SFX, AudioStreamPlayer, buses, effects, beat sync | `audio.md` |
-| ENet, `@rpc`, authority, MultiplayerSpawner/Synchronizer | `multiplayer.md` |
-| Export presets, headless/CI builds, web COOP/COEP, dedicated server | `export.md` |
+deep = 同主题进阶配方，topic 文件不够用时再读。
 
-Each topic file may point to a deeper recipe file in the same directory — read it
-only when the subtask needs that depth.
+| Task / trigger | Topic | deep |
+|----------------|-------|------|
+| GDScript, static typing, lifecycle, `@export`/`@onready`/`@tool`, signals, `await`, 3.x→4.x port | `gdscript.md` | `annotations-and-typing.md` |
+| Scene/tree structure, reusable scenes, `instantiate()`, "node not found", autoloads | `nodes-scenes.md` | `tree-and-instancing.md` |
+| Custom signals, `Callable`/`bind`/one-shot connect, node groups, decoupling | `signals-groups.md` | `signal-patterns.md` |
+| 2D player/enemy controller, platformer run/jump, top-down 8-dir, `move_and_slide()` bugs | `2d-movement.md` | `controller-recipes.md` |
+| 3D scene, Camera3D, lights, WorldEnvironment, materials, GridMap | `3d-essentials.md` | `scene-and-environment.md` |
+| RigidBody/Area/CharacterBody, collision layers vs masks, overlaps, raycasts | `physics.md` | `bodies-and-queries.md` |
+| TileMapLayer, TileSet, autotile/terrains, `set_cell` | `tilemap.md` | `tileset-and-terrains.md` |
+| HUD/menus, Control anchors, Containers, Theme, focus nav | `ui-control.md` | `layout-and-theming.md` |
+| AnimationPlayer, AnimationTree state machines, `create_tween()` | `animation.md` | `animation-tree-and-tween.md` |
+| `.gdshader`, canvas_item/spatial shaders, uniforms, screen texture | `shaders.md` | `shading-language.md` |
+| Custom Resources, `.tres` save/load, ResourceLoader | `resources.md` | `resource-patterns.md` |
+| Music/SFX, AudioStreamPlayer, buses, effects, beat sync | `audio.md` | `buses-and-effects.md` |
+| ENet, `@rpc`, authority, MultiplayerSpawner/Synchronizer | `multiplayer.md` | `replication-and-rpc.md` |
+| Export presets, headless/CI builds, web COOP/COEP, dedicated server | `export.md` | `presets-and-cli.md` |
 
 ## 3. Phaser topics → `references/phaser/`
 
