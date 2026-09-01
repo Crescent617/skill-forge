@@ -7,8 +7,9 @@ description: >
   animation, shaders, save data, audio, multiplayer, export, GDScript, .tscn,
   project.godot, Phaser.Scene; screen shake, hit-stop, squash & stretch, juice,
   "make it punchy"; blockout, level layout, pacing, encounters; platformer,
-  roguelike, RPG, tower-defense, puzzle genres; "make a game"; or when unsure
-  which gamedev topic applies.
+  roguelike, RPG, tower-defense, puzzle genres; "make a game"; VibeGame 引擎
+  （node.json/scene.json/RuntimeController、games/_factory 骨架选型）;
+  or when unsure which gamedev topic applies.
 ---
 
 # Gamedev — Master Router
@@ -55,6 +56,19 @@ deep = 同主题进阶配方，topic 文件不够用时再读。
 | Task / trigger | Read |
 |----------------|------|
 | Game config, Scene lifecycle, loader, cameras, scene transitions | `core.md` (deep: `scene-flow.md`) |
+
+## 3b. VibeGame 引擎（games/_factory 系）→ `references/vibegame/`
+
+信号：工程含 `*.node.json` / `*.scene.json` / `RuntimeController`，或要用
+`games/_factory/` 的引擎、骨架、模块开工。
+
+| Task / trigger | Read |
+|----------------|------|
+| 立项选品类骨架（含 when-not-to-use 选型表） | `skeleton-catalog.md` → 选定后读 `games/_factory/skeletons/<slug>/index.md` + `errors.md` |
+| 引擎机制（场景树/节点/动画/碰撞/tilemap/UI/运行时） | `engine/index.md` 按主题下钻 |
+| 玩法组件用法（DOM 卡牌/视差/格斗/覆盖层等） | `contracts/index.md` 按组件下钻 |
+| 游戏设计理论（动机/挑战/反馈循环/玩家分类等 15 篇） | `design/theories/` 按主题选读 |
+| 逐帧调试/E2E（RuntimeController 模式） | `engine/runtime.md`；直写 Phaser 的项目用工程内 `src/core/framecontrol.ts` 同款模式 |
 | Movement/collisions: velocity/gravity, `collider`/`overlap`, groups, world bounds | `arcade-physics.md` (deep: `bodies-and-collision.md`) |
 
 ## 4. Engine-neutral disciplines
