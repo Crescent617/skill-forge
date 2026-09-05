@@ -8,6 +8,7 @@ description: Yomi 游戏工厂流水线：多 agent 分工做游戏（策划/美
 原则：产出者不验收；v1 一周可发布；失败经验就近存放在 errors.md。
 
 角色模板在 `~/.yomi/agents/`（game-designer / game-artist / game-playtester），用 agent 工具的 template 参数起。重活拆 subagent 并行，验收必须独立。
+派活心跳：subagent 出发 30 分钟后检查一次产出迹象（文件/汇报），没有就 post_message 询问，无响应立即人工接管——静默烂尾是最贵的失败模式。
 
 ## 阶段与完成判据
 
