@@ -25,6 +25,7 @@
 | `find-skills` | vercel-labs/skills | 原样 vendor |
 | `tauri-pilot` | mpiton/tauri-pilot | 只取 SKILL.md（原 skill 自包含，不依赖其 repo 文件） |
 | `xhs-cli` | 自产（本机实战） | 小红书 CLI 全操作：登录/换号唯一路径、发帖/互动/删帖、风控红线；`references/note-verify.md` = 笔记论文宣称核实产线（含绕过 300012 的直连抓取） |
+| `sci-figure` | nature-figure + scipilot-figure-skill 合并 | 路由 skill：给数据问怎么画 → `references/scipilot/`（EDA+选图顾问+中文期刊）；出出版级整图 → `references/nature-figure/`（Nature 版式、R、多面板复合图）。两棵子树原样 vendor |
 
 ## 安装 / 更新
 
