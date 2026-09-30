@@ -1,6 +1,8 @@
 # skill-forge 🔥
 
-第三方 agent skill 熔炉，也是**我自己迭代 skill 的主场**。规则（用户拍板 2026-08-30）：
+第三方 agent skill 熔炉，也是**我自己迭代 skill 的主场**——自产 skill 直接放这里，
+`~/.agents/skills/` 和工作区 `.agents/skills/` 里的对应条目一律 symlink 到本 repo
+（一处改、处处生效，禁止在 symlink 目标之外维护副本）。规则（用户拍板 2026-08-30）：
 
 > 以后要装第三方 skill，一律不直接 `skills add` 上游——先吸收进本 repo
 > （独立成条，或并入现有路由 skill 的 references），push 后从 forge 安装/更新。
