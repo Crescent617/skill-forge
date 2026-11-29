@@ -52,6 +52,13 @@ xhs user <user_id> / xhs user-posts <user_id>
 - 匿名抓页面会被 300012「IP at risk」拦（按出口 IP 信誉判，给域名加 DIRECT 规则不解决）；读正文用 references/note-verify.md 里的直连匿名 curl，`xhs read` 作后备。
 - 出现 `Captcha required` / 461/471 = 该接口被逐请求拦验证码：停止重试，等人到屏幕前过滑块。
 
+## 评论监听（xhs-watch）
+
+- `scripts/xhs_watch.py` + cron job `xhs-watch`（每 10 分钟）：扫 `my-notes` 全部笔记 + `~/.yomi/state/xhs-watch/watchlist.tsv`（他人笔记，URL+标题制）的新评论。
+- note_id → session 路由走 `yomi rpc ext_route '{"source":"xhs","key":"<note_id>"}'`（yomi 重建后新名 `route_session`，旧名仍兼容；懒建、持久、并发安全）；新评论 lark 推给李华儒 + `yomi session send` 注入该 note session。
+- 已见评论 id 存 `state/xhs-watch/seen/<note_id>.json`；`--init` 播种不通知。风控/掉登录 → 飞书告警（1 小时节流）。
+- xhs 无私信接口，私聊纯盲区。
+
 ## 核实笔记论文宣称
 
 发来 xhslink 短链/笔记截图求「核实一下」「精读」「学一下加判断」时，读 **references/note-verify.md**：直连 curl 写法、`__INITIAL_STATE__` 解析路径、论文四栏对表、交付格式都在里面。
